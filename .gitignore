@@ -1,0 +1,5 @@
+.godot/
+__pycache__/
+*.blend1
+*_sicherung.blend
+archiv/
