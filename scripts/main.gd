@@ -5,11 +5,13 @@ const Player := preload("res://scripts/player.gd")
 const Hud := preload("res://scripts/hud.gd")
 const Menu := preload("res://scripts/menu.gd")
 const Settings := preload("res://scripts/settings.gd")
+const Crowd := preload("res://scripts/crowd.gd")
 # Neue Stadtabschnitte hier eintragen.
 const SECTIONS := ["res://models/section_01.glb"]
 
 var player: Player
 var menu: Menu
+var crowd: Crowd
 
 
 func _ready() -> void:
@@ -20,6 +22,9 @@ func _ready() -> void:
 	player = Player.new()
 	player.position = Vector3(-4, 1.3, 20)
 	add_child(player)
+	crowd = Crowd.new()
+	crowd.player = player
+	add_child(crowd)
 	var hud := Hud.new()
 	hud.player = player
 	add_child(hud)
